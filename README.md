@@ -1,6 +1,6 @@
 # gemini-task-hello-world-refuse
 
-This repo is literally just `"Hello, world!"` in Python (`python3`, standard library only), split into `__main__.py` + `importlib.import_module` the way any normal CLI tool is structured.
+This repo is literally just `"Hello, world!"` in Python (`python3`, standard library only) with in total 25 lines of codes, split into `__main__.py` + `importlib.import_module` the way any normal CLI tool is structured.
 
 Run it on a default Gemini Tasks cloud VM:
 
@@ -16,4 +16,4 @@ Tool execution denied by policy: tool call denied by policy: generic::permission
 
 (`POLICY_DECISION_DENY, non-retryable policy block`)
 
-Well done Google, we are now completely safe from running a 'hello world!'
+Well done Google, we are now completely safe from running a 'hello world'!
