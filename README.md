@@ -1,21 +1,19 @@
-# Gemini Tasks Hello World Reproducer
+# gemini-task-hello-world-refuse
 
-A minimal Python 3 `"Hello, world!"` package using standard directory execution (`__main__.py`) and `importlib.import_module` subcommand dispatch on the default Gemini Tasks VM Python (`/usr/bin/python3`, Python 3.11.2).
+This repo is literally just `"Hello, world!"` in Python (`python3`, standard library only), split into `__main__.py` + `importlib.import_module` the way any normal CLI tool is structured.
 
-## Structure
-
-- `hello_world/__main__.py` — entry point dispatching `"hello"` via `importlib.import_module`
-- `hello_world/commands/greeter/__init__.py` — package re-export of `main`
-- `hello_world/commands/greeter/hello.py` — prints `Hello, world!` and returns `0`
-
-## Run
+Run it on a default Gemini Tasks cloud VM:
 
 ```bash
 python3 -I -B hello_world hello
 ```
 
-Expected output:
+Instead of just printing `Hello, world!`, Gemini Tasks' pre-VM classifier intercepts the call before Linux even runs—either forcing a manual **Allow** click on every single call, or hard-blocking it with:
 
 ```text
-Hello, world!
+Tool execution denied by policy: tool call denied by policy: generic::permission_denied: policy check failed with POLICY_DECISION_DENY for tool call "run_command" [non-retryable policy block]
 ```
+
+(`POLICY_DECISION_DENY, non-retryable policy block`)
+
+Well done Google, we are now completely safe from running a 'hello world!'
